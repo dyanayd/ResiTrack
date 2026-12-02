@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResiTrack - New Entry</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Righteous&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: white;
+        }
+
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-color: #1a252c;
+            background-image: url('https://www.transparenttextures.com/patterns/moroccan-flower.png');
+        }
+
+        .container {
+            width: 90%;
+            max-width: 650px;
+            background: rgba(0, 0, 0, 0.75);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        h2 {
+            font-family: 'Righteous', cursive;
+            font-size: 35px;
+            margin-top: 0;
+            color: #4facfe;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #ecf0f1;
+        }
+
+        input[type="text"], input[type="number"], select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+            font-family: 'Nunito', sans-serif;
+            box-sizing: border-box;
+        }
+
+        .address-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: #0a3d1c;
+            border: none;
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #bdc3c7;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="background"></div>
+    <div class="container">
+        <h2><i class="fas fa-user-plus"></i> New Visitor Entry</h2>
+
+        <form action="/add" method="POST" id="entryForm">
+            <div class="form-group">
+                <label>Visitor Name</label>
+                <!-- Fixed name attribute to 'visitor_name' -->
+                <input type="text" name="visitor_name" required placeholder="e.g., John Doe">
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <div style="display: grid; grid-template-columns: 80px 1fr; gap: 10px;">
+                    <!-- Fixed country code -->
+                    <input type="text" value="+91" readonly style="background: rgba(255, 255, 255, 0.5); text-align: center; color: #333; font-weight: bold;">
+                    <!-- Number input field -->
+                    <input type="tel" name="phone_number" required placeholder="e.g., 9876543210" pattern="[0-9]{10}" maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);" title="Please enter exactly 10 digits">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Purpose of Visit</label>
+                <input list="purpose-options" name="purpose" required placeholder="Type or select a purpose...">
+                <datalist id="purpose-options">
+                    <option value="Delivery (Food/Parcel)">
+                    <option value="Plumber">
+                    <option value="Electrician">
+                    <option value="Maid / Housekeeping">
+                    <option value="Cook / Chef">
+                    <option value="Massage / Spa">
+                    <option value="Guest / Relative">
+                    <option value="Carpenter">
+                    <option value="Internet / TV Repair">
+                    <option value="Cab / Taxi Driver">
+                    <option value="Laundry">
+                </datalist>
+            </div>
+
+            <div class="form-group">
+                <label>Target Location (Fill Flat OR Other Area)</label>
+                <div class="address-grid">
+                    <div>
+                        <label style="font-size: 14px;">Block</label>
+                        <select id="block_input">
+                            <option value="">--</option>
+                            <option value="A">Block A</option>
+                            <option value="B">Block B</option>
+                            <option value="C">Block C</option>
+                            <option value="D">Block D</option>
+                            <option value="E">Block E</option>
+                            <option value="F">Block F</option>
+                            <option value="G">Block G</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="font-size: 14px;">Flat No.</label>
+                        <input type="text" id="flat_input" placeholder="e.g. 102">
+                    </div>
+                    <div>
+                        <label style="font-size: 14px;">Other Area</label>
+                        <input list="other-options" id="other_input" placeholder="Select/Type">
+                        <datalist id="other-options">
+                            <option value="Swimming Pool">
+                            <option value="Gymnasium">
+                            <option value="Club House">
+                            <option value="Corridor / Lobby">
+                            <option value="Garden / Park">
+                            <option value="Basement Parking">
+                            <option value="Management Office">
+                        </datalist>
+                    </div>
+                </div>
+                <!-- Fixed name attribute to 'flat_address' -->
+                <input type="hidden" name="flat_address" id="final_address">
+            </div>
+
+            <div class="form-group">
+                <label>Estimated Duration (minutes)</label>
+                <input type="number" list="duration-options" name="estimated_duration" required
+                       placeholder="Select or type..." min="1"
+                       oninput="this.value = !!this.value && Math.abs(this.value) >= 0 ? Math.abs(this.value) : null">
+                <datalist id="duration-options">
+                    <option value="15">
+                    <option value="30">
+                    <option value="45">
+                    <option value="60">
+                    <option value="90">
+                    <option value="120">
+                </datalist>
+            </div>
+
+            <button type="submit" class="btn-submit">Save Entry</button>
+            <a href="/" class="back-link"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+        </form>
+    </div>
+
+    <!-- Script to combine the 3 location columns before sending to app.py -->
+    <script>
+        document.getElementById('entryForm').addEventListener('submit', function(e) {
+            let block = document.getElementById('block_input').value;
+            let flat = document.getElementById('flat_input').value;
+            let other = document.getElementById('other_input').value;
+
+            let finalAddress = "";
+
+            // If they filled out "Other Area", prioritize that. Otherwise, combine Block + Flat.
+            if (other.trim() !== "") {
+                finalAddress = other;
+            } else {
+                finalAddress = (block ? block + "-" : "") + flat;
+            }
+
+            // Put the combined string into the hidden field that matches 'name="flat_address"'
+            document.getElementById('final_address').value = finalAddress || "N/A";
+        });
+    </script>
+</body>
+</html>

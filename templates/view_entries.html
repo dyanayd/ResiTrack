@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ title }} - ResiTrack</title>
+    <!-- Auto-refresh every 60 seconds -->
+    <meta http-equiv="refresh" content="60">
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; padding: 20px; }
+        .table-container { max-width: 900px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0px 4px 8px rgba(0,0,0,0.1); }
+        h2 { color: #2c3e50; display: inline-block; margin: 0; }
+        .header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .back-link { color: #3498db; text-decoration: none; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #f8f9fa; color: #333; }
+        .status-badge { padding: 5px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 12px; text-align: center; display: inline-block; min-width: 70px; }
+        .checkout-btn { background-color: #e74c3c; color: white; padding: 6px 12px; text-decoration: none; border-radius: 4px; font-size: 13px; }
+        .checkout-btn:hover { background-color: #c0392b; }
+    </style>
+</head>
+<body>
+    <div class="table-container">
+        <div class="header-row">
+            <h2>{{ title }}</h2>
+            <a href="/" class="back-link">← Back to Dashboard</a>
+        </div>
+        <table>
+            <tr>
+                <th>Entry ID</th>
+                <th>Visitor</th>
+                <th>Phone</th>
+                <th>Purpose</th>
+                <th>Flat</th>
+                <th>Entry Time</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            {% for row in records %}
+            <tr>
+                <td>{{ row['Entry ID'] }}</td>
+                <td>{{ row['Visitor Name'] }}</td>
+                <td>+91 {{ row['Phone Number'] }}</td>
+                <td>{{ row['Purpose'] }}</td>
+                <td>{{ row['Flat Address'] }}</td>
+                <td>{{ row['Entry Time'] }}</td>
+                <td>
+                    <span class="status-badge" style="background-color: {{ row['Color'] }};">
+                        {{ row['Display Status'] }}
+                    </span>
+                </td>
+                <td>
+                    {% if row['Display Status'] != 'OUT' %}
+                        <a href="/checkout/{{ row['Entry ID'] }}" class="checkout-btn">Checkout</a>
+                    {% else %}
+                        <span style="color: gray; font-size: 13px;">Checked Out</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>
